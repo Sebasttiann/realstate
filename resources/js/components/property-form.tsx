@@ -292,32 +292,37 @@ function OwnerPicker({
             <input type="hidden" name="owner_id" value={selected ?? ''} />
 
             {current && !open ? (
-                <div className="flex items-center gap-3 rounded-[12px] border border-border bg-surface px-3 py-2.5">
-                    <AvatarInitials name={current.name} />
-                    <div className="min-w-0 flex-1">
-                        <div className="truncate text-sm font-semibold">
-                            {current.name}
+                // En móvil los botones bajan a su propia fila para no cortar el nombre.
+                <div className="flex flex-col gap-3 rounded-[12px] border border-border bg-surface p-3 sm:flex-row sm:items-center sm:py-2.5">
+                    <div className="flex min-w-0 flex-1 items-center gap-3">
+                        <AvatarInitials name={current.name} />
+                        <div className="flex min-w-0 flex-1 flex-col items-start gap-1">
+                            <div className="line-clamp-2 text-sm leading-snug font-semibold">
+                                {current.name}
+                            </div>
+                            <ThBadge tone="soft">Propietario</ThBadge>
                         </div>
-                        <ThBadge tone="soft" className="mt-0.5">
-                            Propietario
-                        </ThBadge>
                     </div>
-                    <Button
-                        type="button"
-                        variant="secondary"
-                        size="sm"
-                        onClick={() => setOpen(true)}
-                    >
-                        Cambiar
-                    </Button>
-                    <Button
-                        type="button"
-                        variant="ghost"
-                        size="sm"
-                        onClick={() => setSelected(null)}
-                    >
-                        Quitar
-                    </Button>
+                    <div className="flex gap-2 border-t border-border pt-3 sm:border-0 sm:pt-0">
+                        <Button
+                            type="button"
+                            variant="secondary"
+                            size="sm"
+                            className="flex-1 sm:flex-none"
+                            onClick={() => setOpen(true)}
+                        >
+                            Cambiar
+                        </Button>
+                        <Button
+                            type="button"
+                            variant="ghost"
+                            size="sm"
+                            className="flex-1 sm:flex-none"
+                            onClick={() => setSelected(null)}
+                        >
+                            Quitar
+                        </Button>
+                    </div>
                 </div>
             ) : (
                 <div
@@ -1002,7 +1007,11 @@ export default function PropertyForm({
                                                 step="0.01"
                                                 min={0}
                                                 required
-                                                defaultValue={property?.price}
+                                                defaultValue={
+                                                    property
+                                                        ? Number(property.price)
+                                                        : undefined
+                                                }
                                                 className="min-w-0 flex-1 bg-transparent font-display text-lg font-bold tabular-nums outline-none"
                                             />
                                         </div>
@@ -1111,7 +1120,10 @@ export default function PropertyForm({
                             </Section>
                         </div>
 
-                        <div className="sticky bottom-24 z-[6] flex flex-wrap items-center gap-2.5 rounded-[20px] border border-border bg-surface py-3 pr-3.5 pl-[22px] shadow-[var(--th-shadow-md)] lg:bottom-0 lg:col-start-2">
+                        <div
+                            data-th-savebar
+                            className="sticky bottom-24 z-[6] flex flex-wrap items-center gap-2.5 rounded-[20px] border border-border bg-surface py-3 pr-3.5 pl-[22px] shadow-[var(--th-shadow-md)] lg:bottom-0 lg:col-start-2"
+                        >
                             <span className="flex flex-1 items-center gap-2 text-[13px] font-medium text-muted-foreground">
                                 {pending.length > 0 ? (
                                     <>

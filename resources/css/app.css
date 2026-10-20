@@ -529,3 +529,8 @@
         transition-duration: 0.01ms !important;
     }
 }
+
+/* En pantallas con barra de guardado fija, el botón flotante «+» la taparía. */
+body:has([data-th-savebar]) .th-fab {
+    display: none;
+}

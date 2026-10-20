@@ -381,7 +381,7 @@ function BottomNav() {
 
     return (
         <>
-            <div className="fixed right-[18px] bottom-[98px] z-40 lg:hidden">
+            <div className="th-fab fixed right-[18px] bottom-[98px] z-40 lg:hidden">
                 <NewMenu compact />
             </div>
             <nav className="fixed inset-x-0 bottom-0 z-40 grid h-[84px] grid-cols-5 border-t border-border bg-surface px-2 pt-2 pb-6 lg:hidden">

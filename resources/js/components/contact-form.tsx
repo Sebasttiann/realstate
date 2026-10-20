@@ -374,7 +374,10 @@ export default function ContactForm({
                             </FormField>
                         </Card>
 
-                        <div className="sticky bottom-24 z-[6] flex flex-wrap items-center gap-2.5 rounded-[20px] border border-border bg-surface py-3 pr-3.5 pl-[22px] shadow-[var(--th-shadow-md)] lg:bottom-0">
+                        <div
+                            data-th-savebar
+                            className="sticky bottom-24 z-[6] flex flex-wrap items-center gap-2.5 rounded-[20px] border border-border bg-surface py-3 pr-3.5 pl-[22px] shadow-[var(--th-shadow-md)] lg:bottom-0"
+                        >
                             <span className="flex flex-1 items-center gap-2 text-[13px] font-medium text-muted-foreground">
                                 {Object.keys(errors).length > 0 ? (
                                     <>
